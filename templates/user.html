@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Users</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='user.css') }}">
+</head>
+<body>
+    <div class="navbar">
+        <div class="logo">
+            <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo">
+        </div>
+        <div class="menu">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/user">Users</a>
+            <a href="/data">Data</a>
+            <a href="/download">Download</a>
+            <a href="/logout" class="logout-button">Logout</a>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="card">
+            <h2>Users</h2>
+            <div class="search-bar">
+                <form method="GET" action="{{ url_for('user') }}">
+                    <input type="text" id="searchInput" placeholder="Search" onkeyup="searchUsers()">
+                </form>
+            </div>
+            <table class="user-table">
+                <thead>
+                    <tr>
+                        <th>Email</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for user in users %}
+                    <tr>
+                        <td>{{ user.email }}</td>
+                        <td>
+                            <div class="dropdown">
+                                <button class="dropbtn">Action</button>
+                                <div class="dropdown-content">
+                                    <a href="{{ url_for('edit_user', id_user=user.id_user) }}" class="btn btn-warning">Edit</a>
+                                    <a href="/delete-user/{{ user.id_user }}" onclick="return confirm('Gak sayang akunnya dihapus?')">Delete</a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <script>
+        function searchUsers() {
+            const input = document.getElementById("searchInput").value.toLowerCase();
+            const rows = document.querySelectorAll("#userTable tbody tr");
+
+            rows.forEach(row => {
+                const email = row.cells[0].innerText.toLowerCase();
+                row.style.display = email.includes(input) ? "" : "none";
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit User</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='edit_user.css') }}">
+</head>
+<body>
+    <div class="navbar">
+        <div class="logo">
+            <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo">
+        </div>
+        <div class="menu">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/user">Users</a>
+            <a href="/data">Data</a>
+            <a href="/download">Download</a>
+            <a href="/logout" class="logout-button">Logout</a>
+        </div>
+    </div>
+    <div class="container">
+        <div class="card">
+            <h2>Edit User</h2>
+            <form method="POST">
+                <label for="username">Username</label>
+                <input type="username" name="username" value="{{ user.username }}" required>
+
+                <label for="email">Email</label>
+                <input type="email" name="email" id="email" value="{{ user.email }}" required>
+
+                <label for="role">Role</label>
+                <select name="role" id="role">
+                    <option value="admin" {% if user.role == 'admin' %}selected{% endif %}>Admin</option>
+                    <option value="user" {% if user.role == 'user' %}selected{% endif %}>User</option>
+                </select>
+
+                <button type="submit">Update</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,211 @@
+body {
+    font-family: 'Times New Roman', Times, serif;
+    background-color: #f3f3f3;
+    margin: 0;
+}
+
+.navbar {
+    background-color: indianred;
+    padding: 10px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+    position: sticky;
+    z-index: 2;
+    top: 0;
+}
+
+.navbar .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.navbar .logo img {
+    height: 80px;
+    width: 150px;
+    border-radius: 10%;
+}
+
+.navbar .menu {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    justify-content: flex-end;
+    flex-grow: 1;
+}
+
+.navbar a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 16px;
+    padding: 8px 16px;
+    transition: background-color 0.3s ease;
+}
+
+.navbar a:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 5px;
+    color: black;
+}
+
+.logout-button {
+    background-color: #e74c3c;
+    color: white;
+    padding: 8px 16px;
+    text-decoration: none;
+    border-radius: 4px;
+    margin-left: 20px;
+}
+
+.container {
+    padding: 25px;
+    margin-top: 20px;
+}
+.card {
+    padding: 10px 20px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    width: 96.8%;
+    height: auto;
+    background-image: url('/static/awan.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+.card h2 {
+    margin-bottom: 10px;
+    margin-left: 20px;
+    font-size: 28px;
+    text-align: left;
+    color: white;
+}
+.card p {
+    color: white;
+    margin-left: 20px;
+}
+
+.grid-container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.grid {
+    flex: 1;
+    padding: 15px;
+    border-radius: 8px;
+    min-width: 250px;
+}
+
+.grid h3 strong {
+    font-size: 18px;
+    text-shadow:
+        -1px -1px 0 white,
+         1px -1px 0 white,
+        -1px  1px 0 white,
+         1px  1px 0 white;
+    color: black;
+}
+
+.grid ul {
+    padding-left: 20px;
+    margin-top: 10px;
+}
+
+.grid li {
+    font-size: 15px;
+    color: #444;
+}
+
+.page {
+    padding: 10px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    transition: background-color 0.3s ease;
+}
+
+.page.positif {
+    background: linear-gradient(to right, #b1eabe, #ffffff); /* Hijau muda */
+}
+.page.negatif {
+    background: linear-gradient(to right, #f8d7da, #ffffff); /* Merah muda */
+}
+.page.netral {
+    background: linear-gradient(to right, #a9b6cf, #ffffff); /* Abu muda */
+}
+
+.data {
+    background: rgba(255, 255, 255, 0.92);
+    padding: 15px;
+    margin: 40px auto;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    width: 95%;
+    max-width: 1200px;
+    height: auto;
+}
+
+.tabel-ulasan {
+    margin-top: 20px;
+    overflow-x: auto;
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+table th, table td {
+    padding: 10px 15px;
+    border-bottom: 1px solid #ddd;
+}
+
+table th {
+    background-color: #f2f2f2;
+    color: #333;
+}
+
+.sentimen.positif {
+    color: green;
+    font-weight: bold;
+}
+
+.sentimen.negatif {
+    color: red;
+    font-weight: bold;
+}
+
+.sentimen.netral {
+    color: gray;
+    font-weight: bold;
+}
+
+.tabel-ulasan {
+    margin-top: 20px;
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.tabel-ulasan table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tabel-ulasan th, .tabel-ulasan td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: left;
+}
+
+.sentimen.positif { color: green; font-weight: bold; }
+.sentimen.negatif { color: red; font-weight: bold; }
+.sentimen.netral  { color: gray; font-weight: bold; }

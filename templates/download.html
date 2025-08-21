@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+     <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='download.css') }}">
+    <title>Download Data</title>
+</head>
+<body>
+    <div class="navbar">
+        <div class="logo">
+            <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo">
+        </div>
+        <div class="menu">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/user">Users</a>
+            <a href="/data">Data</a>
+            <a href="/download">Download</a>
+            <a href="/logout" class="logout-button">Logout</a>
+        </div>
+    </div>
+    <div class="container">
+        <div class="card">
+            <h2>Download Ulasan</h2>
+            <form method="POST" action="/download" enctype="multipart/form-data>
+                <div class="form-group">
+                    <label for="tanggal">Choose Date:</label>
+                    <div class="date-block" onclick="document.getElementById('tanggal').showPicker && document.getElementById('tanggal').showPicker()">
+                        <span class="calendar-icon">📅</span>
+                        <input type="date" id="tanggal" name="tanggal" required>
+                    </div>
+                    <button type="submit">Submit</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

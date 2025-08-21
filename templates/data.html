@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Data Pengunjung</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='data.css') }}">
+</head>
+<body>
+    <div class="navbar">
+        <div class="logo">
+            <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo">
+        </div>
+        <div class="menu">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/user">Users</a>
+            <a href="/data">Data</a>
+            <a href="/download">Download</a>
+            <a href="/logout" class="logout-button">Logout</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="card">
+            <form method="GET">
+                <select name="aspek">
+                    <option value="">Aspek</option>
+                    {% for row in data %}
+                        <option value="{{ row['aspek'] }}" {% if row['aspek'] == selected_aspek %}selected{% endif %}>
+                            {{ row['aspek'] }}
+                        </option>
+                    {% endfor %}
+                </select>
+                
+                <select name="sentimen">
+                    <option value="">Sentimen</option>
+                    <option value="positif" {% if selected_sentimen == 'positif' %}selected{% endif %}>Positif</option>
+                    <option value="negatif" {% if selected_sentimen == 'negatif' %}selected{% endif %}>Negatif</option>
+                    <option value="netral" {% if selected_sentimen == 'netral' %}selected{% endif %}>Netral</option>
+                </select>
+                <input type="submit" value="Filter">
+            </form>
+
+            {% if grafik_url %}
+                <img src="data:image/png;base64,{{ grafik_url }}" />
+            {% else %}
+                <p>Tidak ada data untuk ditampilkan.</p>
+            {% endif %}
+
+            {% if data %}
+
+            <table border="1">
+                <tr><th>No</th><th>Nama</th><th>Ulasan</th><th>Aspek</th><th>Sentimen</th><th>Tanggal</th></tr>
+                {% for row in data %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ row['nama'] }}</td>
+                    <td>{{ row['ulasan'] }}</td>
+                    <td>{{ row['aspek'] }}</td>
+                    <td>{{ row['sentimen'] }}</td>
+                    <td>{{ row['tanggal'] }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+
+            {% else %}
+                <p>Tidak ada data ulasan.</p>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

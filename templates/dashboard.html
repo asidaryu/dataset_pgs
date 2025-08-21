@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='dashboard.css') }}">
+</head>
+<body>
+    <div class="navbar">
+        <div class="logo">
+            <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo">
+        </div>
+        <div class="menu">
+            <a href="/dashboard">Dashboard</a>
+            <a href="/user">Users</a>
+            <a href="/data">Data</a>
+            <a href="/download">Download</a>
+            <a href="/logout" class="logout-button">Logout</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="card">
+            <h2>Review Sentimen Today</h2>
+            <p>{{ now.strftime("%Y-%m-%d") }}</p>
+
+            <div class="grid-container">
+                <div class="grid" onclick="toggleTable('positif')">
+                    <h3><strong>Sentimen Positif</strong></h3>
+                    <div class="page positif">
+                        <ul>
+                            {% for aspek, jumlah in positif.items() %}
+                            <li>{{ aspek }} ({{ jumlah }})</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="grid" onclick="toggleTable('negatif')">
+                    <h3><strong>Sentimen Negatif</strong></h3>
+                    <div class="page negatif">
+                        <ul>
+                            {% for aspek, jumlah in negatif.items() %}
+                            <li>{{ aspek }} ({{ jumlah }})</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="grid" onclick="toggleTable('netral')">
+                    <h3><strong>Sentimen Netral</strong></h3>
+                    <div class="page netral">
+                        <ul>
+                            {% for aspek, jumlah in netral.items() %}
+                            <li>{{ aspek }} ({{ jumlah }})</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="data">
+            <div id="table-positif" class="tabel-ulasan" style="display: none;">
+                <h4>Ulasan Sentimen Positif</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Ulasan</th>
+                            <th>Aspek</th>
+                            <th>Sentimen</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in review_data if row.sentimen.lower() == 'positif' %}
+                        <tr>
+                            <td>{{ loop.index }}</td>
+                            <td>{{ row.ulasan }}</td>
+                            <td>{{ row.aspek }}</td>
+                            <td class="sentimen positif">{{ row.sentimen }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="table-negatif" class="tabel-ulasan" style="display: none;">
+                <h4>Ulasan Sentimen Negatif</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Ulasan</th>
+                            <th>Aspek</th>
+                            <th>Sentimen</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in review_data if row.sentimen.lower() == 'negatif' %}
+                        <tr>
+                            <td>{{ loop.index }}</td>
+                            <td>{{ row.ulasan }}</td>
+                            <td>{{ row.aspek }}</td>
+                            <td class="sentimen negatif">{{ row.sentimen }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="table-netral" class="tabel-ulasan" style="display: none;">
+                <h4>Ulasan Sentimen Netral</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Ulasan</th>
+                            <th>Aspek</th>
+                            <th>Sentimen</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in review_data if row.sentimen.lower() == 'netral' %}
+                        <tr>
+                            <td>{{ loop.index }}</td>
+                            <td>{{ row.ulasan }}</td>
+                            <td>{{ row.aspek }}</td>
+                            <td class="sentimen netral">{{ row.sentimen }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    function toggleTable(id) {
+        const table = document.getElementById('table-' + id);
+        table.style.display = (table.style.display === 'none') ? 'block' : 'none';
+    }
+    </script>
+
+</body>
+</html>
